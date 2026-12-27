@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #14251f;
+  background: #fff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  scroll-behavior: smooth;
+  --green: #059669;
+  --dark-green: #064e3b;
+  --text: #14251f;
+  --secondary: #52635b;
+  --soft: #ecfdf5;
+  --border: #dcefe5;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, a { font: inherit; }
+a { color: inherit; }
+button:focus-visible, a:focus-visible { outline: 3px solid #34d399; outline-offset: 4px; }
+#root { min-height: 100vh; }
+
+.placeholder-page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  padding: 30px max(48px, calc((100vw - 1180px) / 2));
+  background: radial-gradient(ellipse at 80% 35%, #e9fbf1, #fff 55%);
+}
+.placeholder-content { width: min(800px, 100%); margin: auto 0; padding: 60px 0 110px; }
+.placeholder-content h1 { margin: 25px 0 20px; color: #14251f; font-size: clamp(42px, 6vw, 68px); font-weight: 800; line-height: 1.12; letter-spacing: -3.9px; }
+.placeholder-content h1 span { color: #059669; }
+.placeholder-content p { margin-bottom: 28px; color: #52635b; }
+
+@media (max-width: 430px) {
+  .placeholder-page { padding: 25px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

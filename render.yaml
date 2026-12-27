@@ -1,0 +1,39 @@
+# Render Blueprint for the SkillMap-AI Express API (free web service).
+# MongoDB Atlas M0, OpenRouter free models, and the static client host are
+# external; fill in the sync:false values in the Render dashboard.
+services:
+  - type: web
+    name: skillmap-ai-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Set this to the deployed client origin, e.g. https://skillmap-ai.pages.dev
+      - key: CLIENT_URL
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      # Render generates a strong random secret.
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AI_PROVIDER
+        value: openrouter
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        value: openrouter/free
+      - key: OPENROUTER_BASE_URL
+        value: https://openrouter.ai/api/v1
+      # Disable reasoning tokens on free reasoning models so analysis finishes in
+      # seconds instead of timing out.
+      - key: OPENROUTER_REASONING
+        value: "off"
+      - key: AI_TIMEOUT_MS
+        value: "60000"
+      - key: REQUEST_TIMEOUT_MS
+        value: "180000"
